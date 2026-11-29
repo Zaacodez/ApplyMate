@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" fill="none">
+  <rect x="4" y="10" width="52" height="52" rx="14" fill="#2563EB"/>
+  <rect x="4.75" y="10.75" width="50.5" height="50.5" rx="13.25" stroke="#1D4ED8" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M35 20H24C22.3431 20 21 21.3431 21 23V49C21 50.6569 22.3431 52 24 52H36C37.6569 52 39 50.6569 39 49V28L35 20Z" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M34 20V28H39" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M25.5 39.5L28.5 42.5L34.5 36" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="72" y="38" fill="#0F172A" font-family="Plus Jakarta Sans, Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.8">ApplyMate</text>
+  <text x="73" y="56" fill="#64748B" font-family="Plus Jakarta Sans, Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.2">AI Career &amp; Job Application Assistant</text>
+</svg>

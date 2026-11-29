@@ -1,0 +1,730 @@
+# PROJECT: APPLYMATE
+## AI-Powered Career & Job Application Assistant
+
+You are a senior full-stack software architect, senior product designer, AI engineer, and experienced SaaS developer.
+
+Your task is to plan, design, and build **ApplyMate**, a complete, modern, AI-powered career management platform that helps job seekers improve their resumes, analyze job opportunities, prepare for interviews, and manage their entire job application journey.
+
+This must be a functional, full-stack application, not merely a UI prototype or a collection of disconnected pages.
+
+---
+
+# 1. PRODUCT VISION
+
+ApplyMate is an intelligent career assistant designed for:
+
+- Fresh graduates.
+- University students.
+- Job seekers.
+- Career switchers.
+- Experienced professionals.
+
+The application should help users understand their professional strengths, identify skill gaps, improve their job applications, and make better career decisions.
+
+Core product philosophy:
+
+"Your entire job search journey, powered by AI."
+
+ApplyMate should combine:
+- AI Resume Analyzer.
+- Job Description Analyzer.
+- Resume Optimization.
+- AI Cover Letter Generator.
+- AI Interview Coach.
+- Job Application Tracker.
+- Career Intelligence.
+- Workflow Automation.
+
+The application must support both Indonesian and international users.
+
+# 2. DEVELOPMENT APPROACH
+
+IMPORTANT: Use a planning-first development approach.
+
+Do NOT immediately start coding.
+
+First, inspect the existing project workspace, available dependencies, installed tools, and project structure.
+
+Then:
+
+1. Analyze the requirements.
+2. Identify technical challenges.
+3. Design the system architecture.
+4. Define the database schema.
+5. Define application modules and their dependencies.
+6. Establish the UI/UX design system.
+7. Create a detailed implementation roadmap.
+8. Identify security, privacy, performance, and scalability considerations.
+9. Present the complete implementation plan.
+
+Wait for approval before starting implementation.
+
+After approval, implement the application incrementally. Complete and test each module before proceeding to the next.
+
+Do not sacrifice code quality for development speed.
+
+# 3. TECHNOLOGY STACK
+
+Use the following recommended stack unless a strong technical reason justifies an alternative.
+
+Frontend:
+- Next.js (App Router).
+- TypeScript with strict mode.
+- React.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide icons.
+- Recharts for analytics.
+- React Hook Form.
+- Zod validation.
+
+Backend:
+- Next.js server-side API routes and server actions where appropriate.
+- Python FastAPI only when dedicated document processing or AI workloads justify a separate service.
+- Proper service and repository architecture.
+
+Database and Authentication:
+- Supabase PostgreSQL.
+- Supabase Auth.
+- Supabase Storage.
+- Row Level Security (RLS).
+
+AI:
+- Google Gemini API.
+- Server-side AI integration.
+- Structured JSON responses.
+- Prompt templates separated from business logic.
+- Schema validation for AI-generated responses.
+- AI error handling and retry mechanisms.
+
+Document Processing:
+- PDF text extraction.
+- DOCX parsing.
+- File validation.
+- Document processing pipeline.
+
+Deployment:
+- Vercel for the web application.
+- Supabase for backend infrastructure.
+
+Use stable, compatible package versions. Verify dependencies before installation.
+
+# 4. DESIGN SYSTEM AND UI/UX
+
+Create a premium, modern SaaS experience.
+
+Design direction:
+- Clean light interface.
+- White and soft-neutral backgrounds.
+- Blue as the primary accent color.
+- Subtle shadows.
+- Thin borders.
+- Consistent rounded corners.
+- Generous spacing.
+- Modern typography.
+- Professional information hierarchy.
+- Minimal visual clutter.
+- Responsive layouts.
+
+The visual quality should be comparable to polished products such as Linear, Notion, and modern SaaS dashboards.
+
+Avoid:
+- Generic AI-generated dashboard aesthetics.
+- Excessive gradients.
+- Excessive glassmorphism.
+- Unnecessary animations.
+- Oversized cards.
+- Too many decorative elements.
+- Inconsistent spacing.
+- Unusable empty states.
+
+Implement a consistent design system with:
+- Color tokens.
+- Typography scale.
+- Spacing system.
+- Border radius.
+- Shadows.
+- Button variants.
+- Form components.
+- Dialogs.
+- Toast notifications.
+- Loading skeletons.
+- Empty states.
+- Error states.
+
+Create a responsive application for desktop, tablet, and mobile.
+
+Use realistic sample data during development. Clearly distinguish demo data from real user data.
+
+# 5. APPLICATION STRUCTURE
+
+Create the following primary navigation:
+
+1. Dashboard
+2. My Resumes
+3. Resume Analyzer
+4. Job Matcher
+5. Resume Optimizer
+6. Cover Letter Generator
+7. Interview Coach
+8. Job Applications
+9. Career Intelligence
+10. Settings
+
+Each module must have a meaningful and functional interface.
+
+# 6. CORE FEATURES
+
+## A. Authentication and User Profiles
+
+Implement:
+- Email and password registration.
+- Login and logout.
+- Password recovery.
+- Protected routes.
+- User profile management.
+- Profile picture upload.
+- Language preferences.
+- Account settings.
+
+Users must only access their own private data.
+
+Use Supabase RLS for data isolation.
+
+## B. AI Resume Analyzer
+
+Users can upload resumes in PDF or DOCX format.
+
+Extract and analyze:
+- Personal information.
+- Professional summary.
+- Work experience.
+- Education.
+- Technical skills.
+- Soft skills.
+- Certifications.
+- Projects.
+- Languages.
+
+AI analysis must provide:
+- Resume quality assessment.
+- Content clarity assessment.
+- Structure and readability analysis.
+- Missing information detection.
+- Weak bullet point identification.
+- Keyword coverage.
+- Improvement recommendations.
+
+Generate a structured report with:
+- Overall quality score.
+- Section-specific assessments.
+- Strengths.
+- Weaknesses.
+- Actionable recommendations.
+
+Never claim to predict guaranteed ATS success.
+
+Users must be able to save, view, and revisit previous analyses.
+
+## C. Job Description Analyzer & Job Matcher
+
+Users can paste or enter a job description.
+
+Analyze:
+- Required qualifications.
+- Preferred qualifications.
+- Technical skills.
+- Soft skills.
+- Experience requirements.
+- Education requirements.
+- Responsibilities.
+- Important keywords.
+
+Compare the job description against a selected resume.
+
+Generate:
+- Compatibility score.
+- Matching skills.
+- Missing skills.
+- Partially matching skills.
+- Experience alignment.
+- Keyword coverage.
+- Potential weaknesses.
+- Recommendations.
+
+Use a transparent scoring methodology.
+
+Suggested initial scoring:
+- Technical skills: 40%.
+- Experience: 25%.
+- Education: 15%.
+- Projects: 15%.
+- Certifications: 5%.
+
+Make the scoring configurable.
+
+Do not allow the AI to arbitrarily invent compatibility percentages.
+
+Clearly distinguish extracted evidence from AI interpretation.
+
+## D. AI Resume Optimizer
+
+Provide a resume improvement workspace.
+
+Features:
+- Rewrite professional summaries.
+- Improve work experience descriptions.
+- Improve project descriptions.
+- Suggest stronger action verbs.
+- Improve keyword placement.
+- Tailor resume content to a specific job.
+- Before-and-after comparison.
+- Accept or reject individual suggestions.
+- Preserve original resume versions.
+- Export optimized resumes.
+
+CRITICAL:
+Never fabricate user experience, achievements, qualifications, certifications, or skills.
+
+AI must only improve how existing information is communicated.
+
+Allow users to manually edit all generated content.
+
+## E. AI Cover Letter Generator
+
+Generate personalized cover letters based on:
+- Selected resume.
+- Job description.
+- Company name.
+- Position title.
+- User-provided additional context.
+- Preferred language.
+- Preferred writing tone.
+
+Features:
+- Professional templates.
+- Multiple writing tones.
+- Regenerate sections.
+- Editable document editor.
+- Save drafts.
+- Export PDF and DOCX.
+
+Generated content must remain truthful to the user's actual background.
+
+## F. AI Interview Coach
+
+Build an interactive interview simulation.
+
+Users select:
+- Job position.
+- Interview type.
+- Difficulty level.
+- Interview language.
+- Number of questions.
+
+Interview types:
+- HR interview.
+- Technical interview.
+- Behavioral interview.
+- Situational interview.
+- General interview.
+
+AI acts as an interviewer.
+
+The interview flow should:
+1. Introduce the interview.
+2. Ask one question at a time.
+3. Receive the user's answer.
+4. Evaluate the response.
+5. Continue with relevant follow-up questions.
+6. Finish the interview.
+7. Generate an evaluation report.
+
+Evaluation criteria:
+- Technical accuracy.
+- Relevance.
+- Communication.
+- Clarity.
+- Completeness.
+- Problem-solving approach.
+
+Generate:
+- Overall evaluation.
+- Individual question feedback.
+- Strengths.
+- Weaknesses.
+- Suggested improved answers.
+- Recommended topics to study.
+
+Store interview history.
+
+## G. Job Application Tracker
+
+Create a complete job application management system.
+
+Application statuses:
+- Wishlist.
+- Applied.
+- Assessment.
+- Interview.
+- Offer.
+- Rejected.
+- Withdrawn.
+
+Each application should contain:
+- Company name.
+- Position.
+- Job description.
+- Job URL.
+- Application date.
+- Selected resume.
+- Current status.
+- Salary range (optional).
+- Interview dates.
+- Notes.
+- Follow-up reminders.
+
+Features:
+- Kanban board.
+- List view.
+- Search and filtering.
+- Sorting.
+- Application details.
+- Status history.
+- Calendar view.
+- Statistics and charts.
+
+Allow users to manually create and manage applications.
+
+## H. Career Intelligence
+
+Build an AI-powered career insights module.
+
+Analyze the user's:
+- Resume.
+- Skills.
+- Projects.
+- Education.
+- Certifications.
+- Job application history.
+- Target career path.
+
+Generate:
+- Skill gap analysis.
+- Career readiness insights.
+- Recommended skills.
+- Personalized learning roadmap.
+- Suggested portfolio projects.
+- Career progression suggestions.
+- Job market preparation recommendations.
+
+Recommendations must be grounded in available user information.
+
+Never present speculative career predictions as guaranteed outcomes.
+
+## I. Smart Automation
+
+Create a practical automation system.
+
+Examples:
+
+1. When a new resume is uploaded, trigger resume analysis.
+2. When a job description is saved, offer automatic matching.
+3. When an application is created, initialize its tracking record.
+4. When an interview is scheduled, create a reminder.
+5. When an interview is completed, offer an evaluation report.
+6. When an application is rejected, offer to analyze the outcome and suggest improvements.
+
+Implement a reliable background job system only when needed.
+
+Track:
+- Automation status.
+- Execution history.
+- Errors.
+- Retry attempts.
+- Timestamps.
+
+Users should have control over automation settings.
+
+# 7. AI ENGINEERING REQUIREMENTS
+
+Create a centralized AI service layer.
+
+Do not scatter Gemini API calls throughout frontend components.
+
+Implement:
+- Centralized Gemini client.
+- Separate prompt templates for each module.
+- Structured response schemas.
+- Input validation.
+- Output validation.
+- Error handling.
+- Rate limiting.
+- Token usage tracking.
+- Request logging without exposing sensitive document content.
+- Graceful handling of API failures.
+
+Never expose API keys in client-side code.
+
+Never trust AI-generated JSON without validation.
+
+Use AI for reasoning and extraction, but use deterministic application logic for calculations, database operations, permissions, and workflow state transitions.
+
+# 8. DATABASE ARCHITECTURE
+
+Design a normalized PostgreSQL schema.
+
+Consider the following entities:
+
+- profiles
+- resumes
+- resume_versions
+- resume_analyses
+- resume_skills
+- job_descriptions
+- job_matches
+- cover_letters
+- interview_sessions
+- interview_questions
+- interview_answers
+- interview_reports
+- job_applications
+- application_status_history
+- career_insights
+- learning_roadmaps
+- automation_rules
+- automation_executions
+- notifications
+- user_preferences
+
+Requirements:
+- Proper primary keys.
+- Foreign key relationships.
+- Indexes.
+- Timestamps.
+- Ownership constraints.
+- RLS policies.
+- Appropriate cascading behavior.
+- Migration files.
+
+Avoid storing redundant information unnecessarily.
+
+Create an ERD before implementation.
+
+# 9. SECURITY AND PRIVACY
+
+Treat CVs and personal information as sensitive user data.
+
+Implement:
+- Secure file uploads.
+- File size limits.
+- File type validation.
+- Private storage buckets.
+- Signed URLs where appropriate.
+- Server-side authorization.
+- Supabase RLS.
+- Input sanitization.
+- API rate limiting.
+- Secure environment variables.
+- Protection against unauthorized document access.
+
+Users must be able to delete their uploaded documents and associated data.
+
+Do not use personal documents for AI training.
+
+# 10. INTERNATIONALIZATION
+
+Support:
+- English.
+- Bahasa Indonesia.
+
+Implement a proper localization architecture.
+
+Translate:
+- Navigation.
+- Dashboard.
+- Forms.
+- Validation messages.
+- Notifications.
+- AI-generated outputs where applicable.
+- Empty states.
+- Error messages.
+
+Users should be able to switch languages in settings.
+
+Do not simply translate a few buttons while leaving the rest of the interface in another language.
+
+# 11. DASHBOARD
+
+Create a useful overview dashboard containing:
+
+- Welcome message.
+- Resume health overview.
+- Total job applications.
+- Active applications.
+- Upcoming interviews.
+- Recent AI analyses.
+- Application success statistics.
+- Career recommendations.
+- Quick actions.
+
+Every statistic must come from real database records or clearly identified demo data.
+
+Avoid fake metrics.
+
+# 12. TESTING AND CODE QUALITY
+
+Implement:
+- Unit tests.
+- Integration tests.
+- API tests.
+- Authentication tests.
+- Database access tests.
+- RLS tests.
+- Critical workflow tests.
+- Responsive UI tests.
+
+Use TypeScript strict mode.
+
+Maintain:
+- Reusable components.
+- Clear naming conventions.
+- Modular architecture.
+- Separation of concerns.
+- Consistent error handling.
+- Strong typing.
+- Clean code.
+
+Avoid:
+- Massive components.
+- Duplicated logic.
+- Hardcoded user data.
+- Mock implementations presented as real functionality.
+- Fake API responses in production.
+- Empty buttons.
+- Placeholder functionality without clear labeling.
+
+# 13. DEVELOPMENT PHASES
+
+Follow this sequence:
+
+Phase 0: Research and Planning
+- Workspace inspection.
+- Requirements analysis.
+- Architecture design.
+- Database schema.
+- ERD.
+- UI/UX design system.
+- Development roadmap.
+
+Phase 1: Foundation
+- Project setup.
+- Authentication.
+- Database.
+- RLS.
+- Layout.
+- Navigation.
+- Localization.
+
+Phase 2: Resume Management
+- Upload.
+- Parsing.
+- Resume management.
+- Resume Analyzer.
+
+Phase 3: Job Intelligence
+- Job Description Analyzer.
+- Job Matching.
+- Compatibility reports.
+
+Phase 4: AI Writing Tools
+- Resume Optimizer.
+- Cover Letter Generator.
+- Document export.
+
+Phase 5: Interview Coach
+- Interview simulation.
+- Answer evaluation.
+- Interview reports.
+
+Phase 6: Career Intelligence
+- Skill gap analysis.
+- Learning roadmaps.
+- Career insights.
+
+Phase 7: Application Management
+- Job tracker.
+- Kanban board.
+- Application history.
+- Reminders.
+
+Phase 8: Automation
+- Workflow triggers.
+- Background execution.
+- Notifications.
+- Execution history.
+
+Phase 9: Quality Assurance
+- Full testing.
+- Security review.
+- Performance optimization.
+- Accessibility.
+- Responsive improvements.
+
+Phase 10: Deployment
+- Production configuration.
+- Environment setup.
+- Database migrations.
+- Deployment documentation.
+
+# 14. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- Users can register and authenticate.
+- Users can upload and manage resumes.
+- Resume extraction works.
+- AI resume analysis works with real Gemini API calls.
+- Job matching uses actual resume and job description data.
+- Resume optimization works.
+- Cover letter generation works.
+- Interview simulations work.
+- Job applications can be tracked.
+- Career Intelligence uses real user data.
+- Automation workflows execute reliably.
+- English and Indonesian interfaces work.
+- User data is isolated and protected.
+- Core functionality has automated tests.
+- The application is responsive.
+- Production setup is documented.
+
+Do not declare completion while core features are still mocked or non-functional.
+
+# 15. DELIVERABLES
+
+Produce:
+
+1. Complete working source code.
+2. Database migrations.
+3. ERD.
+4. System architecture documentation.
+5. Environment variable example file.
+6. Setup instructions.
+7. API documentation.
+8. Testing documentation.
+9. Deployment guide.
+10. README.md.
+11. Screenshots of the completed application.
+12. A professional portfolio-ready project presentation.
+
+The final result should demonstrate strong full-stack engineering, practical AI integration, thoughtful UX, and production-minded software architecture.
+
+---
+
+FINAL INSTRUCTION:
+
+Start with Phase 0 only.
+
+Inspect the workspace, analyze the requirements, and produce the complete technical and product development plan.
+
+Do not modify or generate implementation code until the planning phase has been reviewed and approved.

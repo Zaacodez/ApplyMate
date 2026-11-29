@@ -1,0 +1,39 @@
+Based on the approved ApplyMate product requirements, create a complete visual design direction and high-fidelity UI mockups.
+
+Do not start application implementation yet.
+
+I want professional SaaS-quality UI designs, not generic AI dashboard layouts.
+
+Design the following screens:
+
+1. Landing Page
+2. Login and Registration
+3. Main Dashboard
+4. Resume Management
+5. Resume Analyzer Results
+6. Job Matching Results
+7. Resume Optimizer Editor
+8. Cover Letter Generator
+9. AI Interview Coach
+10. Job Application Kanban Board
+11. Career Intelligence Dashboard
+12. Settings
+
+Design requirements:
+
+- Clean light theme.
+- White background with subtle neutral surfaces.
+- Blue primary accent.
+- Modern typography.
+- Consistent spacing and alignment.
+- Professional sidebar navigation.
+- Elegant charts and data visualizations.
+- Strong visual hierarchy.
+- Realistic sample content.
+- Responsive desktop and mobile layouts.
+
+Create high-fidelity visual mockups with realistic application content and polished SaaS presentation.
+
+Ensure all screens share one consistent design system.
+
+Before coding, present the designs and explain the main UX decisions.
